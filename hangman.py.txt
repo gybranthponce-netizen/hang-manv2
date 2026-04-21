@@ -1,0 +1,112 @@
+import random
+
+# Función que elija palabras aleatoriamente 
+def get_word():
+    words = [
+        'otorrinolaringologo', 'pediatra', 
+        'fisioterapeuta', 'desarrollador', # Se agregó la coma aquí
+        'paleontologo', 'barrendero'
+    ]
+    return random.choice(words)
+
+# Función que dibuja al ahorcado 
+def draw_hangman(errors):
+    match(errors):
+        case 1:
+            hangman = '''
+            |---------
+            |
+            |
+            |
+            |_______________
+            '''
+        case 2:
+            hangman = '''
+            |---------
+            |     |
+            |
+            |
+            |_______________
+            '''
+        case 3:
+            hangman = ''' # Se corrigió el nombre de la variable hangnan -> hangman
+            |---------
+            |     |
+            |     O
+            |
+            |_______________
+            '''
+        case 4:
+            hangman = '''
+            |---------
+            |     |
+            |     O
+            |     |
+            |_______________
+            '''
+        case 5:
+            hangman = '''
+            |---------
+            |     |
+            |     O
+            |    /|\\
+            |    /
+            |_______________
+            '''
+        case 6:
+            hangman = '''
+            |---------
+            |     |
+            |     O
+            |    /|\\
+            |    / \\
+            |_______________
+            '''
+        case _:
+            hangman = ""
+    print(hangman) 
+
+def game():
+    word = get_word()
+    guessed_letters = []
+    errors = 0
+    max_errors = 6
+    
+    print("¡Bienvenido al Ahorcado!")
+
+    while errors < max_errors:
+        draw_hangman(errors)
+        
+        # Mostrar el progreso de la palabra (ej: a _ _ o)
+        display = ""
+        for letter in word:
+            if letter in guessed_letters:
+                display += letter + " "
+            else:
+                display += "_ "
+        print(f"\nPalabra: {display}")
+        
+        if "_" not in display:
+            print("¡Felicidades! Ganaste.")
+            break
+
+        guess = input("Introduce una letra: ").lower()
+
+        if guess in guessed_letters:
+            print("Ya habías intentado con esa letra.")
+            continue
+        
+        guessed_letters.append(guess)
+
+        if guess not in word:
+            errors += 1
+            print(f"Error. Te quedan {max_errors - errors} intentos.")
+        else:
+            print("¡Bien hecho!")
+
+    if errors == max_errors:
+        draw_hangman(errors)
+        print(f"Perdiste. La palabra era: {word}")
+
+if __name__ == "__main__":
+    game()
